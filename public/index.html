@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA - Premium E-Commerce Store</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background decorative glowing gradients -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo" id="nav-logo">
+        <span class="logo-accent">AURA</span>STORE
+      </div>
+      
+      <nav>
+        <button class="nav-link active" id="btn-nav-shop" data-target="view-shop">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 12c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+          Shop
+        </button>
+        <button class="nav-link hidden" id="btn-nav-orders" data-target="view-orders">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+          My Orders
+        </button>
+        <button class="nav-link hidden" id="btn-nav-admin" data-target="view-admin">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+          Admin Portal
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="user-status" id="user-status-wrapper">
+          <button class="btn btn-secondary" id="btn-signin-trigger">Sign In</button>
+        </div>
+        
+        <button class="cart-trigger" id="btn-cart-trigger">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          <span class="cart-count" id="cart-badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Main View Container -->
+  <main class="main-content">
+    
+    <!-- SHOP VIEW -->
+    <section id="view-shop" class="app-view active">
+      <div class="shop-hero">
+        <h1>Discover Premium Aura</h1>
+        <p>Curated design items engineered for daily luxury and peak aesthetics.</p>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="search-bar-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <input type="text" id="catalog-search" placeholder="Search product catalogs...">
+        </div>
+
+        <div class="filter-group" id="category-filters">
+          <!-- Dynamically populated category pills -->
+          <button class="filter-pill active" data-category="All">All Items</button>
+        </div>
+
+        <div class="sort-wrapper">
+          <select id="catalog-sort" class="select-input">
+            <option value="default">New Arrivals</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="name_asc">Alphabetical (A-Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="products-catalog-grid">
+        <!-- Skeleton loaders initially -->
+        <div class="product-card skeleton-card"></div>
+        <div class="product-card skeleton-card"></div>
+        <div class="product-card skeleton-card"></div>
+        <div class="product-card skeleton-card"></div>
+      </div>
+    </section>
+
+    <!-- USER ORDERS VIEW -->
+    <section id="view-orders" class="app-view hidden">
+      <div class="view-header">
+        <h2>Order Tracking & History</h2>
+        <p>Monitor your active order fulfillments and historical logs.</p>
+      </div>
+
+      <div class="orders-list-wrapper" id="user-orders-container">
+        <!-- Dyn pop -->
+        <div class="empty-state">
+          <p>You haven't placed any orders yet. Visit the shop page to checkout!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="view-admin" class="app-view hidden">
+      <div class="view-header-admin">
+        <h2>Admin Management Panel</h2>
+        <p>Monitor system activity, manage dynamic catalogs, and update fulfillment pipelines.</p>
+      </div>
+
+      <!-- Admin Stats Grid -->
+      <div class="stats-grid" id="admin-stats-container">
+        <div class="stat-card">
+          <div class="stat-title">Total Revenue</div>
+          <div class="stat-value" id="stat-revenue">$0.00</div>
+          <div class="stat-sub">Exclude cancellations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">Total Orders</div>
+          <div class="stat-value" id="stat-orders">0</div>
+          <div class="stat-sub">System-wide logs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">Products Count</div>
+          <div class="stat-value" id="stat-products">0</div>
+          <div class="stat-sub">Available catalog items</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">Registered Users</div>
+          <div class="stat-value" id="stat-users">0</div>
+          <div class="stat-sub">User base</div>
+        </div>
+      </div>
+
+      <!-- Tab selection inside Admin Portal -->
+      <div class="admin-tabs">
+        <button class="admin-tab active" id="tab-products" data-target="admin-products-panel">Product Management</button>
+        <button class="admin-tab" id="tab-orders" data-target="admin-orders-panel">Order Fulfillment</button>
+      </div>
+
+      <!-- Admin Product Dashboard -->
+      <div class="admin-panel active-panel" id="admin-products-panel">
+        <div class="panel-actions">
+          <h3>Catalog Database</h3>
+          <button class="btn btn-primary" id="btn-add-product-trigger">
+            <svg class="icon icon-btn" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            Add New Product
+          </button>
+        </div>
+        
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Order Dashboard -->
+      <div class="admin-panel" id="admin-orders-panel">
+        <h3>Customer Fulfillment Pipeline</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Date Placed</th>
+                <th>Total</th>
+                <th>Fulfillment Status</th>
+                <th>Shipping Address</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CART SIDE DRAWER -->
+  <div class="drawer-backdrop" id="cart-drawer-backdrop">
+    <div class="cart-drawer" id="cart-drawer">
+      <div class="drawer-header">
+        <h3>Shopping Cart</h3>
+        <button class="btn-close" id="btn-close-cart">&times;</button>
+      </div>
+
+      <div class="cart-items-list" id="cart-items-wrapper">
+        <!-- Dynamically populated -->
+        <div class="empty-cart-state">
+          <p>Your cart is empty.</p>
+          <button class="btn btn-primary" id="btn-cart-continue-shopping">Browse Catalog</button>
+        </div>
+      </div>
+
+      <div class="cart-summary-footer hidden" id="cart-footer">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span class="price-val" id="cart-subtotal">$0.00</span>
+        </div>
+        
+        <form class="checkout-form" id="checkout-form">
+          <h4>Fulfillment & Shipping</h4>
+          <div class="form-group">
+            <label for="checkout-address">Delivery Address</label>
+            <textarea id="checkout-address" placeholder="123 Luxury Ave, Apt 4B, Metropolis" required></textarea>
+          </div>
+          
+          <div class="payment-mock-badge">
+            <svg class="icon icon-gold" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+            <span>Secured Payment Demo (Zero Charge)</span>
+          </div>
+
+          <button type="submit" class="btn btn-checkout btn-block" id="btn-submit-order">
+            Place Order
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-backdrop" id="auth-modal-backdrop">
+    <div class="modal-panel auth-card">
+      <button class="btn-close modal-close" id="btn-close-auth">&times;</button>
+      
+      <!-- Login Panel -->
+      <div class="auth-section" id="auth-login-section">
+        <h3>Welcome Back</h3>
+        <p class="auth-sub">Enter your credentials to access your store dashboard.</p>
+        
+        <form id="form-login">
+          <div class="form-group">
+            <label for="login-username">Username or Email</label>
+            <input type="text" id="login-username" placeholder="alex_aura" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+        
+        <div class="auth-footer">
+          Don't have an account? <span class="auth-toggle-link" id="link-to-register">Sign Up</span>
+        </div>
+      </div>
+
+      <!-- Register Panel -->
+      <div class="auth-section hidden" id="auth-register-section">
+        <h3>Create Account</h3>
+        <p class="auth-sub">Register today and access custom catalog configurations.</p>
+        
+        <form id="form-register">
+          <div class="form-group">
+            <label for="register-username">Username</label>
+            <input type="text" id="register-username" placeholder="alex_aura" required minlength="3">
+          </div>
+          <div class="form-group">
+            <label for="register-email">Email Address</label>
+            <input type="email" id="register-email" placeholder="alex@aura.com" required>
+          </div>
+          <div class="form-group">
+            <label for="register-password">Password</label>
+            <input type="password" id="register-password" placeholder="••••••••" required minlength="6">
+          </div>
+          <div class="form-group">
+            <label for="register-role">Account Privilege</label>
+            <select id="register-role" class="select-input">
+              <option value="User">Standard Customer (User)</option>
+              <option value="Admin">Store Manager (Admin)</option>
+            </select>
+            <small class="form-note">Select Admin for credentials testing purposes.</small>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+        
+        <div class="auth-footer">
+          Already have an account? <span class="auth-toggle-link" id="link-to-login">Sign In</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAILS MODAL -->
+  <div class="modal-backdrop" id="product-modal-backdrop">
+    <div class="modal-panel details-card">
+      <button class="btn-close modal-close" id="btn-close-details">&times;</button>
+      <div class="details-layout" id="product-details-content">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PRODUCT EDIT/CREATE MODAL -->
+  <div class="modal-backdrop" id="admin-product-modal-backdrop">
+    <div class="modal-panel admin-product-card">
+      <button class="btn-close modal-close" id="btn-close-admin-product">&times;</button>
+      <h3 id="admin-product-modal-title">Add New Product</h3>
+      
+      <form id="form-admin-product">
+        <input type="hidden" id="admin-product-id">
+        
+        <div class="form-group">
+          <label for="admin-product-name">Product Name</label>
+          <input type="text" id="admin-product-name" placeholder="Aura Smart Glass" required>
+        </div>
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="admin-product-price">Price ($)</label>
+            <input type="number" id="admin-product-price" step="0.01" min="0" placeholder="199.99" required>
+          </div>
+          <div class="form-group">
+            <label for="admin-product-stock">Stock Quantity</label>
+            <input type="number" id="admin-product-stock" min="0" placeholder="50" required>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="admin-product-category">Category</label>
+            <input type="text" id="admin-product-category" placeholder="Electronics" required>
+          </div>
+          <div class="form-group">
+            <label for="admin-product-image">Image URL</label>
+            <input type="url" id="admin-product-image" placeholder="https://..." value="">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="admin-product-description">Description</label>
+          <textarea id="admin-product-description" rows="3" placeholder="Detailed product descriptions..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="btn-admin-product-save">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
